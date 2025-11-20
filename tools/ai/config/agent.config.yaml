@@ -1,0 +1,17 @@
+models:
+  coder: ${AI_CODER_MODEL:-gpt-4.1}
+  devops: ${AI_DEVOPS_MODEL:-gpt-4.1}
+  reviewer: ${AI_REVIEWER_MODEL:-gpt-4o}
+
+context:
+  - tools/ai/context/ARCHITECTURE.md
+  - tools/ai/context/DIRECTORY_MAP.md
+  - tools/ai/context/CODING_STANDARDS.md
+  - tools/ai/context/API_GUIDE.md
+  - tools/ai/context/UI_GUIDE.md
+  - tools/ai/context/AUTH_GUIDE.md
+  - tools/ai/context/SECURITY_GUARDRAILS.md
+  - tools/ai/context/TESTING_GUIDE.md
+
+limits:
+  context_tokens: 16000

@@ -1,0 +1,26 @@
+{
+  "name": "@react-accelerator-ai/mobile",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "lint": "pnpm exec eslint --no-error-on-unmatched-pattern \"App.tsx\" \"app/**/*.{ts,tsx}\" --max-warnings=0",
+    "test": "node -e \"console.log('No tests for mobile yet.')\"",
+    "eas-build-post-install": "cd ../../ && node tools/scripts/eas-build-post-install.mjs . apps/mobile"
+  },
+  "dependencies": {
+    "@expo/metro-config": "*",
+    "@testing-library/react-native": "*",
+    "expo": "*",
+    "expo-splash-screen": "*",
+    "expo-status-bar": "*",
+    "expo-system-ui": "*",
+    "jest-expo": "*",
+    "metro-config": "*",
+    "metro-resolver": "*",
+    "react": "*",
+    "react-native": "*",
+    "react-native-svg": "*",
+    "react-native-svg-transformer": "*",
+    "react-native-web": "*"
+  }
+}

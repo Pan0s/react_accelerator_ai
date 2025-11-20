@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.git
+.gitignore
+.env*
+coverage
+.vscode
+nx-cache
+**/*.log
+**/.DS_Store

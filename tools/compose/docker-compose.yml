@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  traefik:
+    image: traefik:v3.1
+    container_name: traefik
+    command: ['--providers.file.filename=/etc/traefik/dynamic.yml']
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
+      - traefik_letsencrypt:/letsencrypt
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    image: ghcr.io/your-org/react-accelerator-ai-web:latest
+    env_file: ../../.env
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - traefik
+    restart: unless-stopped
+
+volumes:
+  traefik_letsencrypt: {}
+

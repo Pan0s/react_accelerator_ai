@@ -1,0 +1,92 @@
+{
+  "name": "react-accelerator-ai",
+  "private": true,
+  "packageManager": "pnpm@9",
+  "scripts": {
+    "prepare": "husky install",
+    "lint": "nx run-many -t lint",
+    "test": "nx run-many -t test",
+    "build": "nx run-many -t build",
+    "affected": "nx affected -t lint test build --parallel",
+    "dev:web": "nx serve web",
+    "dev:mobile": "nx run mobile:start",
+    "ai:index": "node tools/ai/index.js"
+  },
+  "lint-staged": {
+    "**/*.{ts,tsx,js,jsx,json,css,md}": [
+      "prettier --write"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
+  },
+  "dependencies": {
+    "@expo/metro-config": "~0.20.14",
+    "@expo/metro-runtime": "~5.0.4",
+    "@tanstack/react-query": "^5.90.7",
+    "axios": "^1.13.2",
+    "clsx": "^2.1.1",
+    "expo": "~53.0.10",
+    "expo-auth-session": "^7.0.8",
+    "expo-secure-store": "^15.0.7",
+    "expo-splash-screen": "~0.30.9",
+    "expo-status-bar": "~2.2.3",
+    "expo-system-ui": "~5.0.8",
+    "next": "~15.2.4",
+    "oidc-client-ts": "^3.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-native": "0.79.3",
+    "react-native-gesture-handler": "^2.29.1",
+    "react-native-reanimated": "^3.18.1",
+    "react-native-safe-area-context": "^5.6.2",
+    "react-native-svg": "~15.11.2",
+    "react-native-svg-transformer": "~1.5.1",
+    "react-native-web": "^0.21.2",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@babel/runtime": "~7.27.6",
+    "@commitlint/cli": "^20.1.0",
+    "@commitlint/config-conventional": "^20.0.0",
+    "@expo/cli": "~0.24.14",
+    "@eslint/eslintrc": "^3.1.0",
+    "@eslint/js": "^9.14.0",
+    "@nx/devkit": "^22.0.2",
+    "@nx/eslint": "^22.0.2",
+    "@nx/eslint-plugin": "^22.0.2",
+    "@nx/expo": "^22.0.2",
+    "@nx/js": "22.0.2",
+    "@nx/next": "^22.0.2",
+    "@nx/playwright": "22.0.2",
+    "@nx/react-native": "^22.0.2",
+    "@nx/vite": "^22.0.2",
+    "@playwright/test": "^1.36.0",
+    "@swc-node/register": "~1.9.1",
+    "@swc/cli": "~0.6.0",
+    "@swc/core": "~1.5.7",
+    "@swc/helpers": "~0.5.11",
+    "@types/node": "20.19.9",
+    "@types/react": "~19.0.10",
+    "@types/react-dom": "^19.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.14.0",
+    "@typescript-eslint/parser": "^8.14.0",
+    "autoprefixer": "^10.4.21",
+    "babel-preset-expo": "~13.2.0",
+    "cz-conventional-changelog": "^3.3.0",
+    "eslint": "^9.39.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
+    "metro-config": "~0.82.4",
+    "metro-resolver": "~0.82.4",
+    "nativewind": "^4.2.1",
+    "nx": "22.0.2",
+    "postcss": "^8.5.6",
+    "prettier": "^3.6.2",
+    "tailwindcss": "3.4.15",
+    "tslib": "^2.3.0",
+    "typescript": "^5.9.3"
+  }
+}

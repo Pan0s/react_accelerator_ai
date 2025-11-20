@@ -1,0 +1,10 @@
+http:
+  routers:
+    web-router:
+      rule: "Host(`your-domain.com`)"
+      entryPoints: [websecure]
+      service: web-svc
+      tls: { certResolver: letsencrypt }
+  services:
+    web-svc:
+      loadBalancer: { servers: [ { url: "http://web:3000" } ] }
